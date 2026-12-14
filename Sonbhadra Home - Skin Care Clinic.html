@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सोनभद्रा होम - स्किन केयर क्लिनिक | Sonbhadra Home - Skin Care Clinic, Dehri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi + English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        clinic: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        crimson: {
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Print styles for Token Receipt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-slip, #printable-slip * {
+                visibility: visible;
+            }
+            #printable-slip {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 2px solid #0f766e !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-clinic-200 selection:text-clinic-900">
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Quick Contact Bar -->
+    <div class="bg-clinic-900 text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-amber-400"></i>
+                <span data-hi="पाली रोड, अग्रसेन भवन के गली में, डेहरी" data-en="Pali Road, Agrasen Bhawan Lane, Dehri">पाली रोड, अग्रसेन भवन के गली में, डेहरी</span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4 font-medium">
+                <a href="tel:9955773743" class="hover:text-amber-300 transition flex items-center gap-1">
+                    <i class="fa-solid fa-phone-volume text-emerald-400"></i> 9955773743
+                </a>
+                <span class="text-clinic-600">|</span>
+                <a href="tel:9955773749" class="hover:text-amber-300 transition flex items-center gap-1">
+                    <i class="fa-solid fa-phone text-emerald-400"></i> 9955773749
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Clinic Brand Logo & Name -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('patient')">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-crimson-600 to-rose-700 text-white flex items-center justify-center shadow-md shrink-0">
+                    <!-- Medical Caduceus / Skin Care Emblem -->
+                    <i class="fa-solid fa-staff-snake text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl font-extrabold text-crimson-700 leading-tight tracking-tight" data-hi="सोनभद्रा होम" data-en="SONBHADRA HOME">
+                        सोनभद्रा होम
+                    </h1>
+                    <div class="inline-block bg-crimson-600 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded tracking-wider uppercase">
+                        SKIN CARE CLINIC
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation & Language Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Language Switcher -->
+                <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95" title="Change Language / भाषा बदलें">
+                    <i class="fa-solid fa-language text-clinic-600 text-base"></i>
+                    <span id="lang-label">English</span>
+                </button>
+
+                <!-- Patient View / Staff Panel Switcher -->
+                <button id="nav-patient-btn" onclick="switchView('patient')" class="hidden px-3.5 py-2 rounded-xl bg-clinic-600 hover:bg-clinic-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-hospital-user"></i>
+                    <span data-hi="मरीज पेज" data-en="Patient Portal">मरीज पेज</span>
+                </button>
+
+                <button id="nav-admin-btn" onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-user-shield text-amber-400"></i>
+                    <span data-hi="स्टाफ लॉगिन" data-en="Staff Panel">स्टाफ लॉगिन</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== PATIENT VIEW ==================== -->
+    <main id="patient-view" class="flex-1">
+        <!-- Hero & Live Queue Status Banner -->
+        <section class="bg-gradient-to-b from-clinic-50 via-white to-slate-50 pt-6 pb-8 px-4 border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- Left Column: Clinic Info & Quick Highlights -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                        <span data-hi="ऑनलाइन नंबर (टोकन) बुकिंग चालू है" data-en="Online Token Booking Open">ऑनलाइन नंबर (टोकन) बुकिंग चालू है</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-snug">
+                        <span data-hi="त्वचा रोग (Skin Care) के इलाज के लिए घर बैठे अपना नंबर लगाएं" data-en="Book Your Skin Care Appointment Easily From Home">त्वचा रोग (Skin Care) के इलाज के लिए घर बैठे अपना नंबर लगाएं</span>
+                    </h2>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-hi="बिना लंबी लाइन में लगे अपना टोकन नंबर प्राप्त करें। हर मरीज के लिए 30 मिनट का समय निर्धारित है ताकि आपको पहले से पता रहे कि क्लिनिक कितने बजे आना है।" data-en="Get your token number without waiting in long queues. Each patient gets a 30-minute time interval so you know exactly when to arrive at the clinic.">
+                        बिना लंबी लाइन में लगे अपना टोकन नंबर प्राप्त करें। हर मरीज के लिए 30 मिनट का समय निर्धारित है ताकि आपको पहले से पता रहे कि क्लिनिक कितने बजे आना है।
+                    </p>
+
+                    <!-- Key Info Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium" data-hi="परामर्श शुल्क (Fee)" data-en="Consultation Fee">परामर्श शुल्क (Fee)</div>
+                            <div class="text-lg sm:text-xl font-extrabold text-clinic-700 mt-0.5">₹500</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium" data-hi="क्लिनिक का समय" data-en="Clinic Timings">क्लिनिक का समय</div>
+                            <div class="text-sm sm:text-base font-bold text-slate-800 mt-0.5" data-hi="सुबह 9 से शाम 6 तक" data-en="9:00 AM - 6:00 PM">सुबह 9 से शाम 6 तक</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium" data-hi="खुले रहने के दिन" data-en="Open Days">खुले रहने के दिन</div>
+                            <div class="text-xs sm:text-sm font-bold text-emerald-700 mt-0.5" data-hi="शुक्रवार से मंगलवार तक" data-en="Fri, Sat, Sun, Mon, Tue">शुक्रवार से मंगलवार तक</div>
+                            <div class="text-[11px] text-rose-600 font-semibold" data-hi="(बुधवार एवं गुरुवार बंद)" data-en="(Closed Wed & Thu)">(बुधवार एवं गुरुवार बंद)</div>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#booking-section" class="flex-1 sm:flex-none justify-center px-6 py-3.5 rounded-2xl bg-clinic-600 hover:bg-clinic-700 text-white font-bold text-base shadow-lg shadow-clinic-600/25 flex items-center gap-2 transition active:scale-95">
+                            <i class="fa-solid fa-ticket"></i>
+                            <span data-hi="अभी नंबर लगाएं" data-en="Book Token Now">अभी नंबर लगाएं</span>
+                        </a>
+                        <a href="#check-token-section" class="flex-1 sm:flex-none justify-center px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-bold text-base flex items-center gap-2 transition active:scale-95">
+                            <i class="fa-solid fa-magnifying-glass text-clinic-600"></i>
+                            <span data-hi="अपना नंबर देखें" data-en="Check My Token">अपना नंबर देखें</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Queue Dashboard Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl border-2 border-clinic-600/20 shadow-xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-clinic-700 to-clinic-800 text-white px-5 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="relative flex h-3 w-3">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-400"></span>
+                                </span>
+                                <h3 class="font-bold text-base sm:text-lg" data-hi="लाइव नंबर स्थिति (Live Queue)" data-en="Live Queue Status">लाइव नंबर स्थिति (Live Queue)</h3>
+                            </div>
+                            <span id="live-date-badge" class="text-xs bg-white/15 px-2.5 py-1 rounded-lg font-medium"></span>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <!-- Closed Day Notice if Wednesday or Thursday -->
+                            <div id="today-closed-banner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-2xl text-sm flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5 text-base"></i>
+                                <div>
+                                    <p class="font-bold" data-hi="आज क्लिनिक बंद है (बुधवार/गुरुवार)" data-en="Clinic is Closed Today (Wed/Thu)">आज क्लिनिक बंद है (बुधवार/गुरुवार)</p>
+                                    <p class="text-xs mt-0.5" data-hi="आप नीचे फॉर्म से अगले खुले दिन (शुक्रवार से मंगलवार) के लिए एडवांस नंबर लगा सकते हैं।" data-en="You can book an advance token below for the next open day (Friday to Tuesday).">आप नीचे फॉर्म से अगले खुले दिन (शुक्रवार से मंगलवार) के लिए एडवांस नंबर लगा सकते हैं।</p>
+                                </div>
+                            </div>
+
+                            <!-- Current Token & Next Available Slot -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 text-center">
+                                    <div class="text-xs font-bold text-amber-800 uppercase tracking-wide" data-hi="अभी चल रहा नंबर" data-en="Current Token">अभी चल रहा नंबर</div>
+                                    <div id="live-current-token" class="text-3xl sm:text-4xl font-black text-amber-600 my-1">#01</div>
+                                    <div id="live-current-time" class="text-xs font-semibold text-amber-900 bg-amber-200/60 inline-block px-2 py-0.5 rounded-md">09:00 AM</div>
+                                </div>
+
+                                <div class="bg-clinic-50 border border-clinic-200 rounded-2xl p-4 text-center">
+                                    <div class="text-xs font-bold text-clinic-800 uppercase tracking-wide" data-hi="अगला खाली नंबर" data-en="Next Available">अगला खाली नंबर</div>
+                                    <div id="live-next-token" class="text-3xl sm:text-4xl font-black text-clinic-700 my-1">#04</div>
+                                    <div id="live-next-time" class="text-xs font-bold text-white bg-clinic-600 inline-block px-2.5 py-0.5 rounded-md shadow-sm">10:30 AM</div>
+                                </div>
+                            </div>
+
+                            <!-- Summary Bar -->
+                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between text-xs sm:text-sm">
+                                <span class="text-slate-600 font-medium">
+                                    <i class="fa-solid fa-users text-clinic-600 mr-1.5"></i>
+                                    <span data-hi="आज कुल लगे नंबर:" data-en="Total Booked Today:">आज कुल लगे नंबर:</span>
+                                </span>
+                                <span id="live-total-booked" class="font-extrabold text-slate-900 text-base">3 / 18</span>
+                            </div>
+
+                            <p class="text-[11px] sm:text-xs text-slate-500 text-center" data-hi="* प्रत्येक मरीज के बीच 30 मिनट का अंतराल रखा गया है।" data-en="* A 30-minute interval is maintained between each patient.">
+                                * प्रत्येक मरीज के बीच 30 मिनट का अंतराल रखा गया है।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Interactive Booking & Queue Schedule Section -->
+        <section id="booking-section" class="max-w-6xl mx-auto px-4 py-8 sm:py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left 7 Cols: Patient Token Booking Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-8">
+                    <div class="flex items-center gap-3 pb-5 mb-6 border-b border-slate-100">
+                        <div class="w-12 h-12 rounded-2xl bg-clinic-100 text-clinic-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-hi="नया नंबर (टोकन) लगाएं" data-en="Book Patient Token">नया नंबर (टोकन) लगाएं</h2>
+                            <p class="text-xs sm:text-sm text-slate-500" data-hi="सही जानकारी भरें, आपको तुरंत टोकन नंबर और आने का समय मिल जाएगा" data-en="Fill in details to get your instant token number & arrival time">सही जानकारी भरें, आपको तुरंत टोकन नंबर और आने का समय मिल जाएगा</p>
+                        </div>
+                    </div>
+
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                        <!-- Date Picker & Automatic Slot Preview -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div>
+                                <label for="booking-date" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                    <i class="fa-regular fa-calendar-check text-clinic-600 mr-1"></i>
+                                    <span data-hi="दिनांक चुनें (Date)" data-en="Select Date">दिनांक चुनें (Date)</span> <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="date" id="booking-date" required onchange="onBookingDateChange()"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500">
+                                <p id="date-day-name" class="text-xs font-semibold text-clinic-700 mt-1"></p>
+                            </div>
+
+                            <!-- Automatic Time Slot Box (Read-only, auto-calculated) -->
+                            <div class="bg-white p-3.5 rounded-xl border-2 border-dashed border-clinic-400 flex flex-col justify-center">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-hi="आपका संभावित समय (ऑटोमैटिक)" data-en="Assigned Time Slot (Auto)">आपका संभावित समय (ऑटोमैटिक)</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="preview-token-num" class="text-xl font-black text-clinic-700">#04</span>
+                                    <span class="text-slate-400">•</span>
+                                    <span id="preview-slot-time" class="text-lg font-extrabold text-slate-900">10:30 AM</span>
+                                </div>
+                                <span class="text-[11px] text-emerald-700 font-medium mt-0.5" data-hi="हर नंबर पर 30 मिनट का अंतर" data-en="30-min gap per patient">हर नंबर पर 30 मिनट का अंतर</span>
+                            </div>
+                        </div>
+
+                        <!-- Closed Day Warning Alert inside Form -->
+                        <div id="form-closed-warning" class="hidden bg-rose-50 border-l-4 border-rose-600 p-4 rounded-xl text-rose-800 text-sm">
+                            <div class="font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-ban"></i>
+                                <span data-hi="इस दिन क्लिनिक बंद रहता है!" data-en="Clinic is Closed on this Day!">इस दिन क्लिनिक बंद रहता है!</span>
+                            </div>
+                            <p class="text-xs mt-1" data-hi="सोनभद्रा होम केवल शुक्रवार, शनिवार, रविवार, सोमवार और मंगलवार को खुलता है। कृपया कोई दूसरा दिन चुनें।" data-en="Sonbhadra Home is open only Friday, Saturday, Sunday, Monday & Tuesday. Please choose another date.">
+                                सोनभद्रा होम केवल शुक्रवार, शनिवार, रविवार, सोमवार और मंगलवार को खुलता है। कृपया कोई दूसरा दिन चुनें।
+                            </p>
+                        </div>
+
+                        <!-- Patient Name -->
+                        <div>
+                            <label for="patient-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                <i class="fa-solid fa-user text-clinic-600 mr-1"></i>
+                                <span data-hi="मरीज का पूरा नाम (Patient Name)" data-en="Patient Full Name">मरीज का पूरा नाम (Patient Name)</span> <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="patient-name" required placeholder="उदाहरण: राहुल कुमार / Rahul Kumar"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500">
+                        </div>
+
+                        <!-- Mobile Number & Age -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="patient-mobile" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                    <i class="fa-solid fa-mobile-screen-button text-clinic-600 mr-1"></i>
+                                    <span data-hi="मोबाइल नंबर (Mobile Number)" data-en="Mobile Number (10 Digits)">मोबाइल नंबर (Mobile Number)</span> <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="tel" id="patient-mobile" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 font-semibold tracking-wide focus:outline-none focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500">
+                            </div>
+
+                            <div>
+                                <label for="patient-age" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                    <i class="fa-solid fa-cake-candles text-clinic-600 mr-1"></i>
+                                    <span data-hi="उम्र (Age)" data-en="Age (Years)">उम्र (Age)</span> <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="number" id="patient-age" required min="1" max="120" placeholder="जैसे: 28"
+                                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500">
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div>
+                            <label for="patient-address" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                <i class="fa-solid fa-map-location-dot text-clinic-600 mr-1"></i>
+                                <span data-hi="पूरा पता / गाँव / शहर (Address)" data-en="Full Address / Village / City">पूरा पता / गाँव / शहर (Address)</span> <span class="text-rose-600">*</span>
+                            </label>
+                            <input type="text" id="patient-address" required placeholder="उदाहरण: पाली रोड, डेहरी ऑन सोन / सासाराम"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-clinic-500 focus:border-clinic-500">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submit-booking-btn"
+                            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-clinic-600 to-clinic-700 hover:from-clinic-700 hover:to-clinic-800 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-clinic-600/30 flex items-center justify-center gap-2.5 transition transform active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-check-circle text-xl"></i>
+                            <span data-hi="नंबर कन्फर्म करें (Confirm Token)" data-en="Confirm & Get Token Number">नंबर कन्फर्म करें (Confirm Token)</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right 5 Cols: Selected Date 30-Min Schedule & Search My Token -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Search My Token by Mobile Number -->
+                    <div id="check-token-section" class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-6">
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-magnifying-glass text-clinic-600"></i>
+                            <span data-hi="अपना लगा हुआ नंबर चेक करें" data-en="Check Your Booked Token">अपना लगा हुआ नंबर चेक करें</span>
+                        </h3>
+                        <div class="flex gap-2">
+                            <input type="tel" id="search-mobile-input" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर डालें..."
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+                                class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-clinic-500">
+                            <button onclick="searchPatientToken()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition active:scale-95">
+                                <span data-hi="खोजें" data-en="Search">खोजें</span>
+                            </button>
+                        </div>
+                        <div id="search-result-area" class="mt-3 hidden"></div>
+                    </div>
+
+                    <!-- 30-Minute Interval Schedule List for Selected Date -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-clinic-600"></i>
+                                <span data-hi="30 मिनट स्लॉट सूची" data-en="30-Min Slot Schedule">30 मिनट स्लॉट सूची</span>
+                            </h3>
+                            <span id="schedule-list-date" class="text-xs font-bold bg-clinic-50 text-clinic-800 px-2.5 py-1 rounded-lg border border-clinic-200"></span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3" data-hi="नीचे देखें कि किस नंबर को कितने बजे का समय मिला है:" data-en="See assigned 30-minute time slots for each token below:">
+                            नीचे देखें कि किस नंबर को कितने बजे का समय मिला है:
+                        </p>
+
+                        <div id="public-slot-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skin Care Services & Clinic Info Section -->
+        <section class="bg-white border-t border-slate-200 py-10 sm:py-14 px-4">
+            <div class="max-w-6xl mx-auto space-y-10">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-bold uppercase tracking-widest text-clinic-600" data-hi="विशेषज्ञ त्वचा चिकित्सा" data-en="Specialized Dermatology Care">विशेषज्ञ त्वचा चिकित्सा</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-hi="यहाँ किन समस्याओं का इलाज होता है?" data-en="Skin Care Treatments Available">यहाँ किन समस्याओं का इलाज होता है?</h2>
+                    <p class="text-sm text-slate-500 mt-2" data-hi="सोनभद्रा होम स्किन केयर क्लिनिक में सभी प्रकार के चर्म रोगों का विश्वसनीय इलाज किया जाता है" data-en="Trusted treatment for all types of skin & hair conditions at Sonbhadra Home Skin Care Clinic">
+                        सोनभद्रा होम स्किन केयर क्लिनिक में सभी प्रकार के चर्म रोगों का विश्वसनीय इलाज किया जाता है
+                    </p>
+                </div>
+
+                <!-- 6 Skin Care Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-clinic-400 transition">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-face-smile-beam"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base" data-hi="कील-मुहांसे और दाग-धब्बे (Acne & Pimples)" data-en="Acne, Pimples & Scars">कील-मुहांसे और दाग-धब्बे (Acne & Pimples)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-hi="चेहरे के मुहांसे, पुराने दाग-धब्बे और ऑयली स्किन का संपूर्ण इलाज।" data-en="Complete care for stubborn acne, pimple marks, and oily skin issues.">चेहरे के मुहांसे, पुराने दाग-धब्बे और ऑयली स्किन का संपूर्ण इलाज।</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-clinic-400 transition">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-shield-virus"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base" data-hi="दाद, खाज, खुजली (Fungal Infection)" data-en="Ringworm & Fungal Infections">दाद, खाज, खुजली (Fungal Infection)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-hi="पुराने से पुराने फंगल इन्फेक्शन, दिनाय और त्वचा की खुजली से स्थायी राहत।" data-en="Effective relief from chronic fungal infections, ringworm, and itching.">पुराने से पुराने फंगल इन्फेक्शन, दिनाय और त्वचा की खुजली से स्थायी राहत।</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-clinic-400 transition">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-hand-dots"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base" data-hi="स्किन एलर्जी और एग्जिमा (Allergy & Eczema)" data-en="Skin Allergy, Eczema & Psoriasis">स्किन एलर्जी और एग्जिमा (Allergy & Eczema)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-hi="त्वचा पर लाल चकत्ते, सूजन, रूखापन और एलर्जी का विशेष उपचार।" data-en="Specialized care for rashes, dryness, urticaria, and chronic eczema.">त्वचा पर लाल चकत्ते, सूजन, रूखापन और एलर्जी का विशेष उपचार।</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-clinic-400 transition">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base" data-hi="झाइयां और कालापन (Pigmentation)" data-en="Pigmentation & Melasma">झाइयां और कालापन (Pigmentation)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-hi="चेहरे की झाइयां, धूप से कालापन और असमान रंगत को ठीक करने का इलाज।" data-en="Targeted treatment for melasma, dark patches, and uneven skin tone.">चेहरे की झाइयां, धूप से कालापन और असमान रंगत को ठीक करने का इलाज।</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-clinic-400 transition">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base" data-hi="सफेद दाग (Vitiligo / Leucoderma)" data-en="White Patches (Vitiligo)">सफेद दाग (Vitiligo / Leucoderma)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-hi="सफेद दाग की शुरुआती और पुरानी अवस्था का नियमित एवं सुरक्षित उपचार।" data-en="Safe, consistent medical management for vitiligo and depigmentation.">सफेद दाग की शुरुआती और पुरानी अवस्था का नियमित एवं सुरक्षित उपचार।</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-clinic-400 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid fa-head-side-virus"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base" data-hi="बाल झड़ना और रूसी (Hair Fall & Dandruff)" data-en="Hair Fall, Alopecia & Dandruff">बाल झड़ना और रूसी (Hair Fall & Dandruff)</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-hi="अत्यधिक बाल झड़ना, गंजापन और सिर की रूसी (डैंड्रफ) का इलाज।" data-en="Solutions for hair thinning, patchy hair loss, and scalp dandruff.">अत्यधिक बाल झड़ना, गंजापन और सिर की रूसी (डैंड्रफ) का इलाज।</p>
+                    </div>
+                </div>
+
+                <!-- Contact & Location Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center shadow-xl">
+                    <div class="space-y-3">
+                        <div class="inline-block bg-crimson-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            SONBHADRA HOME • DEHRI
+                        </div>
+                        <h3 class="text-2xl font-extrabold" data-hi="सोनभद्रा होम - स्किन केयर क्लिनिक" data-en="Sonbhadra Home - Skin Care Clinic">सोनभद्रा होम - स्किन केयर क्लिनिक</h3>
+                        <p class="text-slate-300 text-sm flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
+                            <span data-hi="पता: पाली रोड, अग्रसेन भवन के गली में, डेहरी (रोहतास, बिहार)" data-en="Address: Pali Road, Agrasen Bhawan Lane, Dehri (Rohtas, Bihar)">पता: पाली रोड, अग्रसेन भवन के गली में, डेहरी (रोहतास, बिहार)</span>
+                        </p>
+                        <p class="text-slate-300 text-sm flex items-start gap-2.5">
+                            <i class="fa-solid fa-calendar-days text-emerald-400 mt-1"></i>
+                            <span data-hi="दिन: शुक्रवार, शनिवार, रविवार, सोमवार एवं मंगलवार (सुबह 9:00 से शाम 6:00 बजे तक)" data-en="Days: Friday, Saturday, Sunday, Monday & Tuesday (9:00 AM to 6:00 PM)">दिन: शुक्रवार, शनिवार, रविवार, सोमवार एवं मंगलवार (सुबह 9:00 से शाम 6:00 बजे तक)</span>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 justify-end">
+                        <a href="tel:9955773743" class="px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-phone"></i> 9955773743
+                        </a>
+                        <a href="tel:9955773749" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-phone"></i> 9955773749
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Agrasen+Bhawan+Pali+Road+Dehri" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            <span data-hi="रास्ता देखें (Map)" data-en="Directions">रास्ता देखें (Map)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== STAFF / ADMIN PANEL VIEW ==================== -->
+    <section id="admin-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+        <!-- Admin Top Bar -->
+        <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">Staff Dashboard</span>
+                    <span class="text-xs text-slate-400">Sonbhadra Home</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-1" data-hi="मरीज नंबर और कतार प्रबंधन (Queue Manager)" data-en="Patient Token & Queue Management">मरीज नंबर और कतार प्रबंधन (Queue Manager)</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <input type="date" id="admin-date-filter" onchange="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <button onclick="openWalkInModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    <span data-hi="नया मरीज जोड़ें" data-en="Add Walk-in">नया मरीज जोड़ें</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white font-bold text-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span data-hi="लॉगआउट" data-en="Logout">लॉगआउट</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Live Queue Control & Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase" data-hi="अभी चल रहा नंबर (Live)" data-en="Current Running Token">अभी चल रहा नंबर (Live)</span>
+                <div class="flex items-center justify-between mt-2">
+                    <span id="admin-current-token" class="text-3xl font-black text-amber-600">#01</span>
+                    <button onclick="advanceLiveToken()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm transition active:scale-95">
+                        <span data-hi="अगला नंबर बुलाएं" data-en="Call Next">अगला नंबर बुलाएं</span> <i class="fa-solid fa-forward-step ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold text-slate-500 uppercase" data-hi="कुल बुकिंग (Total)" data-en="Total Bookings">कुल बुकिंग (Total)</span>
+                <div id="admin-stat-total" class="text-3xl font-black text-slate-900 mt-2">0</div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold text-slate-500 uppercase" data-hi="प्रतीक्षा में (Waiting)" data-en="Waiting Patients">प्रतीक्षा में (Waiting)</span>
+                <div id="admin-stat-waiting" class="text-3xl font-black text-clinic-600 mt-2">0</div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold text-slate-500 uppercase" data-hi="जांच पूरी (Completed)" data-en="Completed">जांच पूरी (Completed)</span>
+                <div id="admin-stat-completed" class="text-3xl font-black text-emerald-600 mt-2">0</div>
+            </div>
+        </div>
+
+        <!-- Admin Patient Table -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-slate-900 text-lg" data-hi="मरीजों की सूची (30 मिनट स्लॉट के अनुसार)" data-en="Patient Queue List (30-Min Slots)">मरीजों की सूची (30 मिनट स्लॉट के अनुसार)</h3>
+                <button onclick="resetDateBookings()" class="text-xs text-rose-600 hover:text-rose-800 font-bold underline">
+                    <span data-hi="इस तारीख का डेटा रीसेट करें" data-en="Reset Date Data">इस तारीख का डेटा रीसेट करें</span>
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
+                            <th class="py-3.5 px-4">टोकन / Token</th>
+                            <th class="py-3.5 px-4">समय / Time</th>
+                            <th class="py-3.5 px-4">मरीज / Patient</th>
+                            <th class="py-3.5 px-4">मोबाइल / Mobile</th>
+                            <th class="py-3.5 px-4">पता / Address</th>
+                            <th class="py-3.5 px-4">स्थिति / Status</th>
+                            <th class="py-3.5 px-4 text-right">कार्रवाई / Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-patient-tbody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm py-6 px-4 border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+                <strong class="text-white">सोनभद्रा होम - स्किन केयर क्लिनिक</strong> • पाली रोड, अग्रसेन भवन के गली में, डेहरी
+            </div>
+            <div>
+                <span data-hi="परामर्श शुल्क: ₹500 | समय: सुबह 9 से शाम 6 बजे तक (बुध-गुरु बंद)" data-en="Consultation Fee: ₹500 | 9 AM - 6 PM (Closed Wed-Thu)">परामर्श शुल्क: ₹500 | समय: सुबह 9 से शाम 6 बजे तक (बुध-गुरु बंद)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== DIGITAL TOKEN SLIP MODAL ==================== -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in my-auto">
+            <!-- Printable Slip Container -->
+            <div id="printable-slip" class="p-6 bg-white">
+                <div class="text-center border-b-2 border-dashed border-slate-300 pb-4">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-crimson-600 text-white mb-2">
+                        <i class="fa-solid fa-staff-snake text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-crimson-700">सोनभद्रा होम (SONBHADRA HOME)</h3>
+                    <div class="inline-block bg-crimson-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider mt-0.5">
+                        SKIN CARE CLINIC
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1.5">पाली रोड, अग्रसेन भवन के गली में, डेहरी</p>
+                    <p class="text-xs font-semibold text-slate-700">Mob: 9955773743, 9955773749</p>
+                </div>
+
+                <!-- Highlighted Token & Time Box -->
+                <div class="my-4 bg-clinic-50 border-2 border-clinic-600 rounded-2xl p-4 text-center">
+                    <div class="text-xs font-bold text-clinic-800 uppercase tracking-wider" data-hi="आपका टोकन नंबर (TOKEN NO.)" data-en="YOUR TOKEN NUMBER">आपका टोकन नंबर (TOKEN NO.)</div>
+                    <div id="slip-token-number" class="text-5xl font-black text-clinic-700 my-1">#01</div>
+                    <div class="inline-flex items-center gap-1.5 bg-clinic-700 text-white px-3.5 py-1.5 rounded-xl text-sm font-extrabold mt-1 shadow-sm">
+                        <i class="fa-regular fa-clock"></i>
+                        <span data-hi="आने का समय:" data-en="Time:">आने का समय:</span>
+                        <span id="slip-time-slot">09:00 AM</span>
+                    </div>
+                </div>
+
+                <!-- Patient Details Grid -->
+                <div class="space-y-2 text-sm border-b-2 border-dashed border-slate-300 pb-4">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">दिनांक (Date):</span>
+                        <span id="slip-date" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">मरीज का नाम (Name):</span>
+                        <span id="slip-name" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">मोबाइल (Mobile):</span>
+                        <span id="slip-mobile" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">उम्र (Age):</span>
+                        <span id="slip-age" class="font-bold text-slate-900"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-500 shrink-0">पता (Address):</span>
+                        <span id="slip-address" class="font-bold text-slate-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between pt-1 border-t border-slate-100">
+                        <span class="text-slate-500">परामर्श शुल्क (Fee):</span>
+                        <span class="font-extrabold text-emerald-700">₹500 (क्लिनिक पर देय)</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 text-center mt-3">
+                    कृपया अपने निर्धारित समय से 10 मिनट पहले क्लिनिक पर पहुँचें।
+                </p>
+            </div>
+
+            <!-- Modal Action Buttons (No-Print) -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col gap-2.5 no-print">
+                <a id="slip-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span data-hi="WhatsApp पर स्लिप भेजें / सेव करें" data-en="Send / Save Slip on WhatsApp">WhatsApp पर स्लिप भेजें / सेव करें</span>
+                </a>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span data-hi="प्रिंट करें" data-en="Print Slip">प्रिंट करें</span>
+                    </button>
+                    <button onclick="closeReceiptModal()" class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition">
+                        <span data-hi="बंद करें" data-en="Close">बंद करें</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN PIN MODAL ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-xl mx-auto mb-2">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900" data-hi="क्लिनिक स्टाफ लॉगिन" data-en="Clinic Staff Login">क्लिनिक स्टाफ लॉगिन</h3>
+                <p class="text-xs text-slate-500 mt-1" data-hi="कतार और मरीजों की सूची देखने के लिए PIN दर्ज करें" data-en="Enter staff PIN to manage patient queue">कतार और मरीजों की सूची देखने के लिए PIN दर्ज करें</p>
+            </div>
+
+            <div>
+                <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" placeholder="PIN दर्ज करें (Default: 1234)"
+                    onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-slate-800">
+                <p class="text-[11px] text-center text-slate-400 mt-1.5">डेमो PIN (Demo PIN): <strong class="text-slate-600">1234</strong></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeAdminModal()" class="py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">
+                    <span data-hi="रद्द करें" data-en="Cancel">रद्द करें</span>
+                </button>
+                <button onclick="verifyAdminPin()" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
+                    <span data-hi="लॉगिन करें" data-en="Unlock">लॉगिन करें</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN ADD WALK-IN MODAL ==================== -->
+    <div id="walkin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900" data-hi="डायरेक्ट मरीज जोड़ें (Walk-in)" data-en="Add Walk-in Patient">डायरेक्ट मरीज जोड़ें (Walk-in)</h3>
+                <button onclick="closeWalkInModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleWalkInSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">मरीज का नाम (Name) *</label>
+                    <input type="text" id="walkin-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल (10 अंक) *</label>
+                        <input type="tel" id="walkin-mobile" required maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">उम्र (Age) *</label>
+                        <input type="number" id="walkin-age" required min="1" max="120" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">पता (Address) *</label>
+                    <input type="text" id="walkin-address" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+                    टोकन जारी करें (Issue Token)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ==================== CONSTANTS & CONFIGURATION ====================
+        const STORAGE_KEY = 'sonbhadra_clinic_bookings_v1';
+        const LIVE_TOKEN_KEY = 'sonbhadra_clinic_live_token_v1';
+        const ADMIN_PIN = '1234';
+        const MAX_SLOTS_PER_DAY = 18; // 9:00 AM to 5:30 PM (18 slots of 30 mins each, clinic closes at 6:00 PM)
+
+        // Open Days: 0 = Sun, 1 = Mon, 2 = Tue, 5 = Fri, 6 = Sat. (Closed: 3 = Wed, 4 = Thu)
+        const OPEN_DAYS = [0, 1, 2, 5, 6];
+
+        const DAY_NAMES_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार (बंद)', 'गुरुवार (बंद)', 'शुक्रवार', 'शनिवार'];
+        const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday (Closed)', 'Thursday (Closed)', 'Friday', 'Saturday'];
+
+        let currentLang = 'hi'; // Default Hindi + English bilingual
+
+        // ==================== TIME SLOT CALCULATION (30-MIN INTERVAL) ====================
+        // Token 1 -> 09:00 AM, Token 2 -> 09:30 AM, Token 3 -> 10:00 AM ...
+        function getTimeSlotForToken(tokenNumber) {
+            const startMinutes = 9 * 60; // 9:00 AM = 540 mins
+            const slotStart = startMinutes + (tokenNumber - 1) * 30;
+            const slotEnd = slotStart + 30;
+            return `${formatMinutesToAMPM(slotStart)} - ${formatMinutesToAMPM(slotEnd)}`;
+        }
+
+        function getShortTimeForToken(tokenNumber) {
+            const startMinutes = 9 * 60 + (tokenNumber - 1) * 30;
+            return formatMinutesToAMPM(startMinutes);
+        }
+
+        function formatMinutesToAMPM(totalMins) {
+            let hours = Math.floor(totalMins / 60);
+            const mins = totalMins % 60;
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            if (hours > 12) hours -= 12;
+            if (hours === 0) hours = 12;
+            const hh = String(hours).padStart(2, '0');
+            const mm = String(mins).padStart(2, '0');
+            return `${hh}:${mm} ${ampm}`;
+        }
+
+        function formatTokenBadge(num) {
+            return `#${String(num).padStart(2, '0')}`;
+        }
+
+        // ==================== DATE HELPERS ====================
+        function getTodayISO() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now - offset).toISOString().split('T')[0];
+        }
+
+        function isClinicOpenOnDate(dateStr) {
+            if (!dateStr) return false;
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            return OPEN_DAYS.includes(dateObj.getDay());
+        }
+
+        function getNextOpenDateISO(fromDateStr) {
+            let [y, m, d] = fromDateStr.split('-').map(Number);
+            let dateObj = new Date(y, m - 1, d);
+            for (let i = 0; i < 7; i++) {
+                if (OPEN_DAYS.includes(dateObj.getDay())) {
+                    const offset = dateObj.getTimezoneOffset() * 60000;
+                    return new Date(dateObj - offset).toISOString().split('T')[0];
+                }
+                dateObj.setDate(dateObj.getDate() + 1);
+            }
+            return fromDateStr;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        // ==================== STORAGE & SEED DATA ====================
+        function getAllBookings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveAllBookings(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function getBookingsForDate(dateStr) {
+            return getAllBookings()
+                .filter(b => b.date === dateStr)
+                .sort((a, b) => a.token - b.token);
+        }
+
+        function getLiveTokenForDate(dateStr) {
+            try {
+                const map = JSON.parse(localStorage.getItem(LIVE_TOKEN_KEY) || '{}');
+                return map[dateStr] || 1;
+            } catch (e) {
+                return 1;
+            }
+        }
+
+        function setLiveTokenForDate(dateStr, tokenNum) {
+            const map = JSON.parse(localStorage.getItem(LIVE_TOKEN_KEY) || '{}');
+            map[dateStr] = tokenNum;
+            localStorage.setItem(LIVE_TOKEN_KEY, JSON.stringify(map));
+        }
+
+        // Seed 3 sample patients on first load so the 30-min interval logic is immediately visible
+        function seedSampleBookingsIfEmpty() {
+            const existing = getAllBookings();
+            if (existing.length > 0) return;
+
+            const today = getTodayISO();
+            const targetDate = isClinicOpenOnDate(today) ? today : getNextOpenDateISO(today);
+
+            const samples = [
+                {
+                    id: 'SEED-1',
+                    date: targetDate,
+                    token: 1,
+                    timeSlot: getShortTimeForToken(1), // 09:00 AM
+                    name: 'अमित कुमार सिंह (Amit Singh)',
+                    mobile: '9835012345',
+                    age: '32',
+                    address: 'पाली रोड, डेहरी',
+                    status: 'in_progress'
+                },
+                {
+                    id: 'SEED-2',
+                    date: targetDate,
+                    token: 2,
+                    timeSlot: getShortTimeForToken(2), // 09:30 AM
+                    name: 'पूजा कुमारी (Pooja Kumari)',
+                    mobile: '9123456780',
+                    age: '26',
+                    address: 'स्टेशन रोड, डेहरी',
+                    status: 'waiting'
+                },
+                {
+                    id: 'SEED-3',
+                    date: targetDate,
+                    token: 3,
+                    timeSlot: getShortTimeForToken(3), // 10:00 AM
+                    name: 'मोहम्मद इरफान (Md. Irfan)',
+                    mobile: '9934112233',
+                    age: '41',
+                    address: 'अकोढ़ीगोला, रोहतास',
+                    status: 'waiting'
+                }
+            ];
+
+            saveAllBookings(samples);
+            setLiveTokenForDate(targetDate, 1);
+        }
+
+        // ==================== UI UPDATES & RENDERING ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-600 text-white border-rose-700'
+                : 'bg-slate-900 text-white border-clinic-500';
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-emerald-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-l-4 ${colors} text-sm font-semibold transition-all duration-300 transform translate-y-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function updateLiveQueueCard() {
+            const today = getTodayISO();
+            const isTodayOpen = isClinicOpenOnDate(today);
+            const activeDate = isTodayOpen ? today : getNextOpenDateISO(today);
+
+            document.getElementById('live-date-badge').textContent = formatDisplayDate(activeDate);
+
+            const closedBanner = document.getElementById('today-closed-banner');
+            if (!isTodayOpen) {
+                closedBanner.classList.remove('hidden');
+            } else {
+                closedBanner.classList.add('hidden');
+            }
+
+            const bookings = getBookingsForDate(activeDate);
+            const currentRunning = getLiveTokenForDate(activeDate);
+            const nextTokenNum = bookings.length + 1;
+
+            document.getElementById('live-current-token').textContent = formatTokenBadge(currentRunning);
+            document.getElementById('live-current-time').textContent = getShortTimeForToken(currentRunning);
+
+            if (nextTokenNum <= MAX_SLOTS_PER_DAY) {
+                document.getElementById('live-next-token').textContent = formatTokenBadge(nextTokenNum);
+                document.getElementById('live-next-time').textContent = getShortTimeForToken(nextTokenNum);
+            } else {
+                document.getElementById('live-next-token').textContent = 'FULL';
+                document.getElementById('live-next-time').textContent = '--:--';
+            }
+
+            document.getElementById('live-total-booked').textContent = `${bookings.length} / ${MAX_SLOTS_PER_DAY}`;
+        }
+
+        function onBookingDateChange() {
+            const dateInput = document.getElementById('booking-date');
+            const selectedDate = dateInput.value;
+            if (!selectedDate) return;
+
+            const [y, m, d] = selectedDate.split('-').map(Number);
+            const dayIndex = new Date(y, m - 1, d).getDay();
+            const isOpen = OPEN_DAYS.includes(dayIndex);
+
+            const dayLabel = document.getElementById('date-day-name');
+            dayLabel.textContent = currentLang === 'hi' ? `दिन: ${DAY_NAMES_HI[dayIndex]}` : `Day: ${DAY_NAMES_EN[dayIndex]}`;
+            dayLabel.className = `text-xs font-bold mt-1 ${isOpen ? 'text-clinic-700' : 'text-rose-600'}`;
+
+            const closedWarn = document.getElementById('form-closed-warning');
+            const submitBtn = document.getElementById('submit-booking-btn');
+
+            if (!isOpen) {
+                closedWarn.classList.remove('hidden');
+                submitBtn.disabled = true;
+                document.getElementById('preview-token-num').textContent = '--';
+                document.getElementById('preview-slot-time').textContent = currentLang === 'hi' ? 'क्लिनिक बंद' : 'Closed';
+            } else {
+                closedWarn.classList.add('hidden');
+                const bookings = getBookingsForDate(selectedDate);
+                const nextToken = bookings.length + 1;
+
+                if (nextToken > MAX_SLOTS_PER_DAY) {
+                    submitBtn.disabled = true;
+                    document.getElementById('preview-token-num').textContent = 'FULL';
+                    document.getElementById('preview-slot-time').textContent = currentLang === 'hi' ? 'सीट फुल' : 'Slots Full';
+                } else {
+                    submitBtn.disabled = false;
+                    document.getElementById('preview-token-num').textContent = formatTokenBadge(nextToken);
+                    document.getElementById('preview-slot-time').textContent = getShortTimeForToken(nextToken);
+                }
+            }
+
+            renderPublicSlotSchedule(selectedDate);
+        }
+
+        function renderPublicSlotSchedule(dateStr) {
+            document.getElementById('schedule-list-date').textContent = formatDisplayDate(dateStr);
+            const container = document.getElementById('public-slot-list');
+            const bookings = getBookingsForDate(dateStr);
+
+            if (!isClinicOpenOnDate(dateStr)) {
+                container.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-rose-50 text-rose-700 text-xs font-bold text-center">
+                        बुधवार और गुरुवार को क्लिनिक बंद रहता है।
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            // Show all booked slots + next 3 upcoming available slots
+            const displayCount = Math.min(MAX_SLOTS_PER_DAY, Math.max(bookings.length + 3, 6));
+
+            for (let i = 1; i <= displayCount; i++) {
+                const booked = bookings.find(b => b.token === i);
+                const slotTime = getShortTimeForToken(i);
+
+                if (booked) {
+                    // Mask last 4 digits of mobile for privacy
+                    const maskedName = booked.name.split(' ')[0] + ' ***';
+                    const isRunning = booked.status === 'in_progress';
+                    const isDone = booked.status === 'completed';
+
+                    html += `
+                        <div class="flex items-center justify-between p-3 rounded-xl border ${isRunning ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200'}">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg font-black text-xs ${isRunning ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700'}">
+                                    ${formatTokenBadge(i)}
+                                </span>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-800">${slotTime}</div>
+                                    <div class="text-[11px] text-slate-500">${maskedName}</div>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-700' : isRunning ? 'bg-amber-200 text-amber-900' : 'bg-rose-100 text-rose-700'}">
+                                ${isDone ? 'पूरा हुआ' : isRunning ? 'अंदर हैं' : 'बुक्ड (Booked)'}
+                            </span>
+                        </div>`;
+                } else {
+                    html += `
+                        <div class="flex items-center justify-between p-3 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg font-black text-xs bg-emerald-600 text-white">
+                                    ${formatTokenBadge(i)}
+                                </span>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-900">${slotTime}</div>
+                                    <div class="text-[11px] text-emerald-700 font-medium">उपलब्ध (Available)</div>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
+                                खाली है
+                            </span>
+                        </div>`;
+                }
+            }
+
+            container.innerHTML = html;
+        }
+
+        // ==================== BOOKING SUBMISSION ====================
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const dateStr = document.getElementById('booking-date').value;
+            const name = document.getElementById('patient-name').value.trim();
+            const mobile = document.getElementById('patient-mobile').value.trim();
+            const age = document.getElementById('patient-age').value.trim();
+            const address = document.getElementById('patient-address').value.trim();
+
+            if (!isClinicOpenOnDate(dateStr)) {
+                showToast('बुधवार और गुरुवार को क्लिनिक बंद रहता है। कृपया दूसरा दिन चुनें।', 'error');
+                return;
+            }
+
+            if (mobile.length !== 10) {
+                showToast('कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।', 'error');
+                return;
+            }
+
+            const allBookings = getAllBookings();
+            const dateBookings = allBookings.filter(b => b.date === dateStr);
+
+            if (dateBookings.length >= MAX_SLOTS_PER_DAY) {
+                showToast('इस तारीख के सभी नंबर फुल हो चुके हैं। कृपया अगली तारीख चुनें।', 'error');
+                return;
+            }
+
+            const newTokenNum = dateBookings.length + 1;
+            const assignedTime = getShortTimeForToken(newTokenNum);
+
+            const newBooking = {
+                id: 'TOK-' + Date.now(),
+                date: dateStr,
+                token: newTokenNum,
+                timeSlot: assignedTime,
+                name,
+                mobile,
+                age,
+                address,
+                status: newTokenNum === 1 ? 'in_progress' : 'waiting',
+                createdAt: new Date().toISOString()
+            };
+
+            allBookings.push(newBooking);
+            saveAllBookings(allBookings);
+
+            // Reset form fields except date
+            document.getElementById('patient-name').value = '';
+            document.getElementById('patient-mobile').value = '';
+            document.getElementById('patient-age').value = '';
+            document.getElementById('patient-address').value = '';
+
+            // Refresh UI
+            onBookingDateChange();
+            updateLiveQueueCard();
+            showReceiptModal(newBooking);
+            showToast(`बधाई हो! आपका टोकन नंबर ${formatTokenBadge(newTokenNum)} (${assignedTime}) कन्फर्म हो गया है।`);
+        }
+
+        // ==================== RECEIPT MODAL & WHATSAPP SHARE ====================
+        function showReceiptModal(booking) {
+            document.getElementById('slip-token-number').textContent = formatTokenBadge(booking.token);
+            document.getElementById('slip-time-slot').textContent = booking.timeSlot;
+            document.getElementById('slip-date').textContent = formatDisplayDate(booking.date);
+            document.getElementById('slip-name').textContent = booking.name;
+            document.getElementById('slip-mobile').textContent = booking.mobile;
+            document.getElementById('slip-age').textContent = `${booking.age} वर्ष (Yrs)`;
+            document.getElementById('slip-address').textContent = booking.address;
+
+            // Build pre-filled WhatsApp message to Clinic number 9955773743
+            const waText = `*सोनभद्रा होम - स्किन केयर क्लिनिक (डेहरी)*%0A` +
+                `--------------------------------%0A` +
+                `*टोकन नंबर:* ${formatTokenBadge(booking.token)}%0A` +
+                `*आने का समय:* ${booking.timeSlot}%0A` +
+                `*दिनांक:* ${formatDisplayDate(booking.date)}%0A` +
+                `*मरीज का नाम:* ${booking.name}%0A` +
+                `*मोबाइल:* ${booking.mobile}%0A` +
+                `*उम्र:* ${booking.age} वर्ष%0A` +
+                `*पता:* ${booking.address}%0A` +
+                `*शुल्क:* ₹500%0A` +
+                `--------------------------------%0A` +
+                `पता: पाली रोड, अग्रसेन भवन के गली में, डेहरी`;
+
+            document.getElementById('slip-whatsapp-btn').href = `https://wa.me/919955773743?text=${waText}`;
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+
+        // ==================== SEARCH TOKEN BY MOBILE ====================
+        function searchPatientToken() {
+            const mobile = document.getElementById('search-mobile-input').value.trim();
+            const resultArea = document.getElementById('search-result-area');
+
+            if (mobile.length < 10) {
+                showToast('कृपया पूरा 10 अंकों का मोबाइल नंबर डालें।', 'error');
+                return;
+            }
+
+            const matches = getAllBookings().filter(b => b.mobile === mobile);
+            resultArea.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                resultArea.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                        इस मोबाइल नंबर (${mobile}) से कोई नंबर नहीं मिला।
+                    </div>`;
+                return;
+            }
+
+            // Show latest booking first
+            const latest = matches[matches.length - 1];
+            resultArea.innerHTML = `
+                <div class="p-4 rounded-2xl bg-clinic-50 border border-clinic-300 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-clinic-800">${formatDisplayDate(latest.date)}</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-clinic-700 text-white font-black text-sm">${formatTokenBadge(latest.token)}</span>
+                    </div>
+                    <div class="text-sm font-extrabold text-slate-900">${latest.name}</div>
+                    <div class="text-xs font-bold text-emerald-700">
+                        <i class="fa-regular fa-clock mr-1"></i> आने का समय: ${latest.timeSlot}
+                    </div>
+                    <button onclick='showReceiptModal(${JSON.stringify(latest).replace(/'/g, "&#39;")})'
+                        class="w-full mt-1 py-2 rounded-xl bg-clinic-600 hover:bg-clinic-700 text-white font-bold text-xs transition">
+                        पर्ची / स्लिप देखें (View Slip)
+                    </button>
+                </div>`;
+        }
+
+        // ==================== LANGUAGE SWITCHER (HINDI / ENGLISH) ====================
+        function toggleLanguage() {
+            currentLang = currentLang === 'hi' ? 'en' : 'hi';
+            document.getElementById('lang-label').textContent = currentLang === 'hi' ? 'English' : 'हिंदी';
+
+            document.querySelectorAll('[data-hi][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+
+            onBookingDateChange();
+        }
+
+        // ==================== VIEW SWITCHING & ADMIN PANEL ====================
+        function switchView(viewName) {
+            const patientView = document.getElementById('patient-view');
+            const adminView = document.getElementById('admin-view');
+            const navPatientBtn = document.getElementById('nav-patient-btn');
+            const navAdminBtn = document.getElementById('nav-admin-btn');
+
+            if (viewName === 'admin') {
+                patientView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                navPatientBtn.classList.remove('hidden');
+                navAdminBtn.classList.add('hidden');
+
+                const adminDate = document.getElementById('admin-date-filter');
+                if (!adminDate.value) {
+                    adminDate.value = document.getElementById('booking-date').value || getTodayISO();
+                }
+                renderAdminDashboard();
+            } else {
+                adminView.classList.add('hidden');
+                patientView.classList.remove('hidden');
+                navPatientBtn.classList.add('hidden');
+                navAdminBtn.classList.remove('hidden');
+                updateLiveQueueCard();
+                onBookingDateChange();
+            }
+        }
+
+        function openAdminModal() {
+            if (sessionStorage.getItem('sonbhadra_admin_auth') === 'true') {
+                switchView('admin');
+                return;
+            }
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === ADMIN_PIN) {
+                sessionStorage.setItem('sonbhadra_admin_auth', 'true');
+                closeAdminModal();
+                switchView('admin');
+                showToast('स्टाफ पैनल में स्वागत है!');
+            } else {
+                showToast('गलत PIN! कृपया सही PIN (1234) दर्ज करें।', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('sonbhadra_admin_auth');
+            switchView('patient');
+            showToast('लॉगआउट सफल रहा।');
+        }
+
+        function renderAdminDashboard() {
+            const dateStr = document.getElementById('admin-date-filter').value;
+            const bookings = getBookingsForDate(dateStr);
+            const liveToken = getLiveTokenForDate(dateStr);
+
+            document.getElementById('admin-current-token').textContent = formatTokenBadge(liveToken);
+            document.getElementById('admin-stat-total').textContent = bookings.length;
+            document.getElementById('admin-stat-waiting').textContent = bookings.filter(b => b.status === 'waiting').length;
+            document.getElementById('admin-stat-completed').textContent = bookings.filter(b => b.status === 'completed').length;
+
+            const tbody = document.getElementById('admin-patient-tbody');
+
+            if (bookings.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 text-center text-slate-400 font-semibold">
+                            इस तारीख (${formatDisplayDate(dateStr)}) के लिए अभी कोई बुकिंग नहीं है।
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = bookings.map(b => {
+                let statusBadge = '';
+                if (b.status === 'completed') {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">पूरा हुआ (Done)</span>`;
+                } else if (b.status === 'in_progress') {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">अंदर हैं (Current)</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">प्रतीक्षा (Waiting)</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 font-black text-clinic-700 text-base">${formatTokenBadge(b.token)}</td>
+                        <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">${b.timeSlot}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-slate-900">${b.name}</div>
+                            <div class="text-xs text-slate-500">उम्र: ${b.age} वर्ष</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-slate-700">
+                            <a href="tel:${b.mobile}" class="hover:text-clinic-600 underline">${b.mobile}</a>
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-600 text-xs max-w-[180px]">${b.address}</td>
+                        <td class="py-3.5 px-4">${statusBadge}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                            <button onclick="updatePatientStatus('${b.id}', 'in_progress', ${b.token})" title="अंदर बुलाएं"
+                                class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+                                Call
+                            </button>
+                            <button onclick="updatePatientStatus('${b.id}', 'completed', ${b.token})" title="जांच पूरी"
+                                class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                                Done
+                            </button>
+                            <button onclick='showReceiptModal(${JSON.stringify(b).replace(/'/g, "&#39;")})' title="पर्ची देखें"
+                                class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                                <i class="fa-solid fa-receipt"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        function updatePatientStatus(bookingId, newStatus, tokenNum) {
+            const all = getAllBookings();
+            const idx = all.findIndex(b => b.id === bookingId);
+            if (idx === -1) return;
+
+            const dateStr = all[idx].date;
+            all[idx].status = newStatus;
+
+            if (newStatus === 'in_progress') {
+                setLiveTokenForDate(dateStr, tokenNum);
+            } else if (newStatus === 'completed') {
+                setLiveTokenForDate(dateStr, tokenNum + 1);
+            }
+
+            saveAllBookings(all);
+            renderAdminDashboard();
+            updateLiveQueueCard();
+        }
+
+        function advanceLiveToken() {
+            const dateStr = document.getElementById('admin-date-filter').value;
+            const bookings = getBookingsForDate(dateStr);
+            if (bookings.length === 0) return;
+
+            const current = getLiveTokenForDate(dateStr);
+            const next = Math.min(bookings.length, current + 1);
+            setLiveTokenForDate(dateStr, next);
+
+            const all = getAllBookings();
+            all.forEach(b => {
+                if (b.date === dateStr) {
+                    if (b.token < next) b.status = 'completed';
+                    else if (b.token === next) b.status = 'in_progress';
+                }
+            });
+            saveAllBookings(all);
+            renderAdminDashboard();
+            updateLiveQueueCard();
+            showToast(`अब टोकन नंबर ${formatTokenBadge(next)} चल रहा है।`);
+        }
+
+        function openWalkInModal() {
+            document.getElementById('walkin-modal').classList.remove('hidden');
+        }
+
+        function closeWalkInModal() {
+            document.getElementById('walkin-modal').classList.add('hidden');
+        }
+
+        function handleWalkInSubmit(e) {
+            e.preventDefault();
+            const dateStr = document.getElementById('admin-date-filter').value;
+            const name = document.getElementById('walkin-name').value.trim();
+            const mobile = document.getElementById('walkin-mobile').value.trim();
+            const age = document.getElementById('walkin-age').value.trim();
+            const address = document.getElementById('walkin-address').value.trim();
+
+            const all = getAllBookings();
+            const dateBookings = all.filter(b => b.date === dateStr);
+            const nextToken = dateBookings.length + 1;
+
+            if (nextToken > MAX_SLOTS_PER_DAY) {
+                showToast('आज के सभी 18 स्लॉट फुल हो चुके हैं।', 'error');
+                return;
+            }
+
+            const newEntry = {
+                id: 'WALK-' + Date.now(),
+                date: dateStr,
+                token: nextToken,
+                timeSlot: getShortTimeForToken(nextToken),
+                name,
+                mobile,
+                age,
+                address,
+                status: nextToken === 1 ? 'in_progress' : 'waiting'
+            };
+
+            all.push(newEntry);
+            saveAllBookings(all);
+
+            e.target.reset();
+            closeWalkInModal();
+            renderAdminDashboard();
+            updateLiveQueueCard();
+            showToast(`Walk-in टोकन ${formatTokenBadge(nextToken)} (${newEntry.timeSlot}) जारी किया गया।`);
+        }
+
+        function resetDateBookings() {
+            const dateStr = document.getElementById('admin-date-filter').value;
+            const remaining = getAllBookings().filter(b => b.date !== dateStr);
+            saveAllBookings(remaining);
+            setLiveTokenForDate(dateStr, 1);
+            renderAdminDashboard();
+            updateLiveQueueCard();
+            showToast(`${formatDisplayDate(dateStr)} की कतार रीसेट कर दी गई है।`);
+        }
+
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            seedSampleBookingsIfEmpty();
+
+            const today = getTodayISO();
+            const defaultBookingDate = isClinicOpenOnDate(today) ? today : getNextOpenDateISO(today);
+
+            const dateInput = document.getElementById('booking-date');
+            dateInput.min = today;
+            dateInput.value = defaultBookingDate;
+
+            updateLiveQueueCard();
+            onBookingDateChange();
+        });
+    </script>
+</body>
+</html>
